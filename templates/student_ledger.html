@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Student Ledger – Fee Management{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Student Ledger</h1>
+<p class="page-subtitle">
+    Complete fee summary and payment history for this student.
+</p>
+
+<section class="form-card" style="margin-bottom:16px;">
+    <p><strong>Name:</strong> {{ student['name'] }}</p>
+    <p><strong>Class:</strong> {{ student['class'] }}</p>
+    <p><strong>Roll No:</strong> {{ student['roll_no'] }}</p>
+    <p><strong>Contact:</strong> {{ student['contact'] }}</p>
+
+    <hr style="margin:8px 0;">
+
+    {% if yearly_fee_set %}
+        <p><strong>Yearly Fee:</strong> Rs. {{ "%.2f"|format(yearly_fee) }}</p>
+        <p><strong>Total Paid Till Now:</strong> Rs. {{ "%.2f"|format(total_paid) }}</p>
+        <p><strong>Balance for Year:</strong> Rs. {{ "%.2f"|format(balance_year) }}</p>
+    {% else %}
+        <p><strong>Yearly Fee:</strong> Not set</p>
+        <p><strong>Total Paid Till Now:</strong> Rs. {{ "%.2f"|format(total_paid) }}</p>
+    {% endif %}
+
+    <p><strong>Pending (UNPAID) Entries:</strong> Rs. {{ "%.2f"|format(total_pending) }}</p>
+
+ <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+    <a class="btn btn-primary"
+       href="{{ url_for('pending_bill', student_id=student['id']) }}">
+        Generate All Pending Bill
+    </a>
+    <a class="btn btn-primary"
+       href="{{ url_for('pending_bill_current_month', student_id=student['id']) }}">
+        Generate Current Month Bill
+    </a>
+    <a class="btn btn-secondary"
+       href="{{ url_for('students') }}">
+        Back to Students
+    </a>
+</div>
+
+</section>
+
+<section class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>Fee ID</th>
+                <th>Date</th>
+                <th>Amount (Rs.)</th>
+                <th>Status</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% if fee_records %}
+            {% for f in fee_records %}
+            <tr>
+                <td>{{ f['id'] }}</td>
+                <td>{{ f['paid_date'] }}</td>
+                <td>{{ "%.2f"|format(f['amount']) }}</td>
+                <td>{{ f['status'] }}</td>
+                <td>{{ f['description'] }}</td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="5">No fee records for this student.</td>
+            </tr>
+        {% endif %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

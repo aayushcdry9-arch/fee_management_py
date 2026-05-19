@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Students – Fee Management{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Students</h1>
+<p class="page-subtitle">
+    List of registered students with class, roll number, and contact details.
+</p>
+
+{% if message %}
+    <p class="message">{{ message }}</p>
+{% endif %}
+
+<section class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>Roll No</th>
+                <th>Name</th>
+                <th>Class</th>
+                <th>Contact</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% if students %}
+            {% for s in students %}
+            <tr>
+                <td>{{ s['roll_no'] }}</td>
+                <td>{{ s['name'] }}</td>
+                <td>{{ s['class'] }}</td>
+                <td>{{ s['contact'] }}</td>
+                <td>
+                    <a class="btn btn-secondary"
+                       href="{{ url_for('edit_student', student_id=s['id']) }}">
+                        Edit
+                    </a>
+                    <form action="{{ url_for('delete_student', student_id=s['id']) }}"
+                          method="post" style="display:inline;">
+                        <button class="btn btn-secondary" type="submit"
+                                onclick="return confirm('Delete this student?');">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="5">No students yet.</td>
+            </tr>
+        {% endif %}
+        </tbody>
+    </table>
+</section>
+
+<section class="form-card">
+    <h2 class="page-title" style="font-size:18px; margin-bottom:12px;">
+        Add Student
+    </h2>
+
+    <form method="post">
+        <div class="form-group">
+            <label>Student Name *</label>
+            <input type="text" name="name" placeholder="Enter full name" required>
+        </div>
+
+        <div class="form-group">
+            <label>Class *</label>
+            <input type="text" name="class" placeholder="e.g. 12 Management" required>
+        </div>
+
+        <div class="form-group">
+            <label>Roll Number *</label>
+            <input type="text" name="roll_no" placeholder="e.g. 12-01" required>
+        </div>
+
+        <div class="form-group">
+            <label>Contact Number</label>
+            <input type="text" name="contact" placeholder="e.g. 98XXXXXXXX">
+        </div>
+
+        <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Save</button>
+            <button class="btn btn-secondary" type="reset">Reset</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

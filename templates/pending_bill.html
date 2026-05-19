@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Pending Fee Bill – Fee Management{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Pending Fee Bill</h1>
+<p class="page-subtitle">
+    Bill for all outstanding (UNPAID) fees till today for this student.
+</p>
+
+<div style="background:#ffffff; padding:16px; border-radius:8px;
+            box-shadow:0 1px 3px rgba(15,23,42,0.1);">
+
+    <div style="text-align:center; margin-bottom:12px;">
+        <h2 style="margin:0;">{{ school.name }}</h2>
+        <p style="margin:2px 0; font-size:13px;">
+            {{ school.address }} | Phone: {{ school.phone }} | {{ school.email }}
+        </p>
+    </div>
+
+    <hr style="margin:8px 0 12px;">
+
+    <p><strong>Student Name:</strong> {{ student['name'] }}</p>
+    <p><strong>Class:</strong> {{ student['class'] }}</p>
+    <p><strong>Roll No:</strong> {{ student['roll_no'] }}</p>
+
+    <h3 style="font-size:16px; margin-top:12px;">Pending Items</h3>
+
+    <table style="width:100%; font-size:14px; border-collapse:collapse;">
+        <thead>
+        <tr>
+            <th>Fee ID</th>
+            <th>Date</th>
+            <th>Amount (Rs.)</th>
+            <th>Description</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% if pending_fees %}
+            {% for f in pending_fees %}
+            <tr>
+                <td>{{ f['id'] }}</td>
+                <td>{{ f['paid_date'] }}</td>
+                <td>{{ "%.2f"|format(f['amount']) }}</td>
+                <td>{{ f['description'] }}</td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="4">No pending fees. All clear.</td>
+            </tr>
+        {% endif %}
+        </tbody>
+    </table>
+
+    <p style="margin-top:12px; font-weight:bold;">
+        Total Pending Amount: Rs. {{ "%.2f"|format(total_pending) }}
+    </p>
+
+    <div style="margin-top:24px; display:flex; justify-content:space-between;">
+        <div>
+            <strong>Received By (School):</strong><br>
+            __________________________
+        </div>
+        <div>
+            <strong>Signature (Guardian/Student):</strong><br>
+            __________________________
+        </div>
+    </div>
+</div>
+
+<div style="margin-top:16px;">
+    <button class="btn btn-primary" onclick="window.print();">Print Pending Bill</button>
+    <a class="btn btn-secondary"
+       href="{{ url_for('student_ledger', student_id=student['id']) }}">
+        Back to Ledger
+    </a>
+</div>
+{% endblock %}

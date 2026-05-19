@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Payment History – Fee Management{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Payment History</h1>
+<p class="page-subtitle">
+    List of all generated bills and payments (past records).
+</p>
+
+<section class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>History ID</th>
+                <th>Bill ID (Fee ID)</th>
+                <th>Student</th>
+                <th>Class</th>
+                <th>Roll No</th>
+                <th>Amount (Rs.)</th>
+                <th>Status</th>
+                <th>Paid Date</th>
+                <th>School Copy No</th>
+                <th>Student Copy No</th>
+                <th>Recorded At</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% if history %}
+            {% for h in history %}
+            <tr>
+                <td>{{ h['id'] }}</td>
+                <td>{{ h['fee_id'] }}</td>
+                <td>{{ h['student_name'] }}</td>
+                <td>{{ h['student_class'] }}</td>
+                <td>{{ h['roll_no'] }}</td>
+                <td>{{ "%.2f"|format(h['amount']) }}</td>
+                <td>{{ h['status'] }}</td>
+                <td>{{ h['paid_date'] }}</td>
+                <td>{{ h['school_copy_no'] }}</td>
+                <td>{{ h['student_copy_no'] }}</td>
+                <td>{{ h['created_at'] }}</td>
+                <td>
+                    <a class="btn btn-secondary"
+                       href="{{ url_for('fee_bill', fee_id=h['fee_id']) }}">
+                        View Bill
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="12">No payment history yet.</td>
+            </tr>
+        {% endif %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

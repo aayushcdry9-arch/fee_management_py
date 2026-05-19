@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Fee Bill – Fee Management{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Fee Bill</h1>
+<p class="page-subtitle">
+    Preview the bill (with bill number) and print for school and student copies.
+</p>
+
+<div style="background:#ffffff; padding:16px; border-radius:8px;
+            box-shadow:0 1px 3px rgba(15,23,42,0.1);">
+
+    <div style="text-align:center; margin-bottom:12px;">
+        <h2 style="margin:0;">{{ school.name }}</h2>
+        <p style="margin:2px 0; font-size:13px;">
+            {{ school.address }} | Phone: {{ school.phone }} | {{ school.email }}
+        </p>
+    </div>
+
+    <hr style="margin:8px 0 12px;">
+
+    <table style="width:100%; font-size:14px; border-collapse:collapse;">
+        <tr>
+            <td>
+                <strong>Bill No (School):</strong>
+                {% if history %}{{ history['school_copy_no'] }}{% else %}N/A{% endif %}
+            </td>
+            <td>
+                <strong>Bill No (Student):</strong>
+                {% if history %}{{ history['student_copy_no'] }}{% else %}N/A{% endif %}
+            </td>
+        </tr>
+        <tr>
+            <td><strong>Fee ID:</strong> {{ fee['id'] }}</td>
+            <td><strong>Date:</strong> {{ fee['paid_date'] }}</td>
+        </tr>
+        <tr>
+            <td><strong>Student Name:</strong> {{ fee['student_name'] }}</td>
+            <td><strong>Class:</strong> {{ fee['student_class'] }}</td>
+        </tr>
+        <tr>
+            <td><strong>Roll No:</strong> {{ fee['roll_no'] }}</td>
+            <td><strong>Contact:</strong> {{ fee['contact'] }}</td>
+        </tr>
+        <tr>
+            <td><strong>Amount (Rs.):</strong> {{ "%.2f"|format(fee['amount']) }}</td>
+            <td><strong>Status:</strong> {{ fee['status'] }}</td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <strong>Description:</strong> {{ fee['description'] }}
+            </td>
+        </tr>
+    </table>
+
+    <div style="margin-top:24px; display:flex; justify-content:space-between;">
+        <div>
+            <strong>Received By (School):</strong><br>
+            __________________________
+        </div>
+        <div>
+            <strong>Signature (Guardian/Student):</strong><br>
+            __________________________
+        </div>
+    </div>
+</div>
+
+<div style="margin-top:16px;">
+    <button class="btn btn-primary" onclick="window.print();">Print Bill</button>
+    <a class="btn btn-secondary" href="{{ url_for('fees') }}">Back to Fees</a>
+</div>
+{% endblock %}
